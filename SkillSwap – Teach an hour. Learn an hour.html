@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SkillSwap – Teach an hour. Learn an hour.</title>
+<meta name="claude:search" content="SkillSwap is a peer skill exchange where students teach and learn using time credits. Browse skill offers, book sessions, track a credit wallet and ledger, and use a mentor desk. Dark aurora design with golden coins.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0618;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14);--tx:#f4f0ff;--mu:#b4a9d6;--pk:#ff4fa3;--vi:#8b5cf6;--cy:#22d3ee;--go:#ffc83d;--ok:#34d399;--er:#fb7185;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Sora,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;
+background-image:radial-gradient(600px 400px at 10% -5%,rgba(139,92,246,.45),transparent),radial-gradient(500px 400px at 95% 10%,rgba(255,79,163,.35),transparent),radial-gradient(600px 500px at 50% 110%,rgba(34,211,238,.25),transparent);background-attachment:fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.5px}.logo b{background:linear-gradient(90deg,var(--pk),var(--go));-webkit-background-clip:text;background-clip:text;color:transparent}
+.me{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+#pb{display:flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px 5px 6px}#pb i{font-style:normal;font-size:1.3rem;background:rgba(255,255,255,.14);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+select,input,button{font:inherit;color:var(--tx)}
+select,input[type=text],input[type=search],input[type=datetime-local],input[type=number]{background:rgba(255,255,255,.09);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;min-width:0}
+select option{color:#111}
+input[type=date],input[type=time],input[type=datetime-local]{background:#fff;color:#000;font-weight:600;color-scheme:light;border:1px solid #d9d2f0}
+label{display:block;font-size:.78rem;color:var(--mu);margin:8px 0 4px}
+input[type=password]{background:rgba(255,255,255,.09);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;min-width:0}
+:root[data-theme=light]{--bg:#f6f2ff;--card:rgba(255,255,255,.8);--bd:rgba(90,60,150,.22);--tx:#1a1033;--mu:#5b4f80;color-scheme:light}
+[data-theme=light] select,[data-theme=light] input[type=text],[data-theme=light] input[type=search],[data-theme=light] input[type=number],[data-theme=light] input[type=password],[data-theme=light] textarea{background:#fff;color:#1a1033}
+[data-theme=light] .chip,[data-theme=light] .tag{background:rgba(90,60,150,.12)}
+[data-theme=light] #pb i{background:rgba(90,60,150,.15)}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;background:linear-gradient(90deg,var(--vi),var(--pk));transition:.15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.ghost{background:var(--card);border:1px solid var(--bd)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.hero{margin:18px 0;padding:26px;border-radius:24px;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(255,79,163,.25));border:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.hero h1{margin:0 0 6px;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.1;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,var(--go),var(--pk),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--mu);max-width:520px}
+.roll{background:rgba(0,0,0,.35);border:1px dashed var(--go);border-radius:16px;padding:10px 14px}
+.roll small{color:var(--go);display:block;font-size:.7rem;letter-spacing:1px}
+.roll input{background:transparent;border:0;font-weight:800;font-size:1.2rem;width:180px;padding:2px 0;outline:none;color:var(--tx)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px}
+nav button{white-space:nowrap;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600}
+nav button.on{background:linear-gradient(90deg,var(--vi),var(--pk));border-color:transparent}
+.coin{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ffe27a,var(--go) 60%,#e89b00);color:#3a2500;font-weight:800;border-radius:999px;padding:5px 12px;box-shadow:0 0 18px rgba(255,200,61,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;backdrop-filter:blur(10px);transition:.2s}
+.grid .card:hover{transform:translateY(-4px);border-color:var(--pk)}
+.card h3{margin:8px 0 4px;font-size:1.05rem}
+.tag{display:inline-block;font-size:.7rem;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);margin-right:4px}
+.mu{color:var(--mu);font-size:.85rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}#fq{grid-column:1/3}}
+.pill{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.Booked{background:rgba(34,211,238,.2);color:var(--cy)}.Completed{background:rgba(52,211,153,.2);color:var(--ok)}.Cancelled{background:rgba(251,113,133,.2);color:var(--er)}.full{background:rgba(251,113,133,.2);color:var(--er)}.open{background:rgba(52,211,153,.2);color:var(--ok)}
+.bal{font-size:3rem;font-weight:800;display:flex;align-items:center;gap:12px}
+.bal i{font-style:normal;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#fff3b0,var(--go) 55%,#c97d00);color:#3a2500;box-shadow:0 0 30px rgba(255,200,61,.6);font-size:1.6rem}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:600}
+.plus{color:var(--ok);font-weight:700}.minus{color:var(--er);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+.stars button{background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--go);padding:0 2px}
+.modal{position:fixed;inset:0;background:rgba(5,2,15,.75);display:grid;place-items:center;padding:16px;z-index:50}
+.modal .card{max-width:440px;width:100%;background:#f6f2ff;color:#000;max-height:85vh;overflow:auto}
+.modal .mu,.modal label{color:#2b2540}
+.modal .chip{background:#e4dcfb;color:#000!important}
+.modal .btn.ghost{background:#e4dcfb;color:#000;border:1px solid #cfc4f3}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px;width:min(92vw,440px)}
+.t{padding:12px 16px;border-radius:14px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:in .25s}
+.t.ok{background:#064e3b;border:1px solid var(--ok)}.t.er{background:#4c0519;border:1px solid var(--er)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.empty{text-align:center;padding:36px;color:var(--mu)}
+.chip{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:999px;margin:3px;font-size:.8rem}
+footer{text-align:center;color:var(--mu);font-size:.8rem;padding:24px 0}
+</style></head><body><div class="wrap">
+<header><div class="logo">⏳ Skill<b>Swap</b></div>
+<div class="me"><button class="btn ghost" id="lb" data-t="lead">🏆 Leaderboard</button><button class="coin" id="hb" data-t="wallet" style="border:0;cursor:pointer;font:inherit;font-weight:800">👛 Wallet · 🪙 10</button><button class="btn ghost" id="pb" data-t="prof" aria-label="My profile"></button></div><button class="btn ghost" id="th" aria-label="Toggle light or dark mode">☀️</button></header>
+<section class="hero"><div><h1>Your skills are<br><span>your currency.</span></h1><p>Teach what you’re good at, learn what you’ve always wanted — and pay in <b>time credits</b>, not money. Join now and start with <b>10 free credits</b>.</p></div>
+</section>
+<nav id="nav"></nav><main id="v"></main>
+<footer>SkillSwap · fictional demo members · every credit is accounted for ✨</footer></div>
+<div id="toast"></div><div id="mod"></div>
+<script>
+const KEY='skillswap_v2',H=36e5,M=6e4,CATS=['Languages','Coding','Music','Design','Academics'],LV=['Beginner','Intermediate','Advanced'];
+const MEM=[['Aarav','🦊'],['Meera','🦋'],['Kabir','🐯'],['Zoya','🦄'],['Ishaan','🐼'],['Naina','🦉']].map((m,i)=>({id:'m'+i,name:m[0],em:m[1],u:m[0].toLowerCase(),pw:'swap123',bio:''}));
+const uid=p=>p+Math.random().toString(36).slice(2,8).toUpperCase();
+function seed(){const n=Date.now(),O=[
+['Conversational Spanish',1,'Languages','Beginner',60,3,22,5,[.17,26,52]],['Python in 60 Minutes',0,'Coding','Beginner',60,3,43,9,[1.5,30,75]],
+['Guitar Chords Crash Course',2,'Music','Beginner',30,2,18,4,[5,28,100]],['Figma for Beginners',3,'Design','Beginner',60,3,38,8,[8,48]],
+['Calculus Doubt Clinic',4,'Academics','Intermediate',60,4,28,6,[3,27,72]],['React Hooks Deep-Dive',0,'Coding','Advanced',60,5,19,4,[10,55]],
+['Japanese Hiragana Sprint',5,'Languages','Beginner',30,1,23,5,[6,31,80]],['Piano Improvisation',2,'Music','Intermediate',60,4,9,2,[12,60]],
+['Logo Design Masterclass',3,'Design','Advanced',60,5,14,3,[20,70]],['Physics: Mechanics Made Easy',4,'Academics','Beginner',30,2,31,7,[4,34,90]],
+['SQL Interview Prep',5,'Coding','Intermediate',30,2,41,9,[2.2,40]],['French Pronunciation Lab',1,'Languages','Intermediate',30,2,17,4,[7,29]],
+['UI Colour Theory',3,'Design','Intermediate',30,1,26,6,[9,33,120]],['Organic Chemistry Basics',4,'Academics','Advanced',60,5,12,3,[15,65]]];
+return{roll:'',me:null,v3:1,members:MEM,offers:O.map((o,i)=>({id:'o'+i,title:o[0],mentor:'m'+o[1],cat:o[2],level:o[3],dur:o[4],cost:o[5],rSum:o[6],rCnt:o[7],slots:o[8].map((h,j)=>({id:'s'+i+'_'+j,start:Math.round(n+h*H),by:null}))})),bookings:[],ledger:[],avail:[],msgs:[],notes:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S)S=seed();if(!S.avail)S.avail=[];if(!S.msgs)S.msgs=[];if(!S.notes)S.notes=[];if(!S.v3){S.v3=1;S.me=null}S.members.forEach(m=>{if(!m.u){m.u=m.name.toLowerCase();m.pw='swap123';m.bio=''}});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem=id=>S.members.find(m=>m.id===id),off=id=>S.offers.find(o=>o.id===id);
+const bal=id=>10+S.ledger.filter(l=>l.m===id).reduce((a,l)=>a+l.amt,0);
+const fd=t=>new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const avg=o=>o.rCnt?(o.rSum/o.rCnt).toFixed(1):'New';
+const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const tm=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const dl=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const busy=(m,s,e)=>S.avail.find(a=>a.m===m&&a.st==='busy'&&a.s<e&&s<a.e);
+const nu=id=>{const n=S.msgs.filter(m=>m.b===id&&m.to===S.me&&!m.rd).length;return n?' 🔴'+n:''};
+const nuAll=()=>{const n=S.msgs.filter(m=>m.to===S.me&&!m.rd).length+S.notes.filter(x=>x.to===S.me).length;return n?' 🔴'+n:''};
+const openSlots=o=>o.slots.filter(s=>!s.by&&s.start>Date.now());
+function toast(m,ok){const d=document.createElement('div');d.className='t '+(ok?'ok':'er');d.textContent=(ok?'✅ ':'⚠️ ')+m;document.getElementById('toast').append(d);setTimeout(()=>d.remove(),4200)}
+function led(m,type,amt,b,note){S.ledger.push({id:uid('L'),m,type,amt,b,note,ts:Date.now()})}
+/* ---- all rules live here ---- */
+function book(oid,sid){const o=off(oid),s=o.slots.find(x=>x.id===sid),me=S.me,now=Date.now();
+if(o.mentor===me)return'You cannot book your own offer.';
+if(s.by)return'Slot unavailable — someone has already booked it.';
+if(s.start<=now)return'This slot is in the past.';
+if(busy(me,s.start,s.start+o.dur*M))return'You marked yourself Busy during this time in your profile.';
+const act=S.bookings.filter(b=>b.learner===me&&b.status==='Booked');
+if(act.length>=3)return'Booking limit reached — you already have 3 active bookings.';
+if(act.some(b=>b.start<s.start+o.dur*M&&s.start<b.start+b.dur*M))return'Time clash — you already have a session that overlaps this time.';
+if(bal(me)<o.cost)return`Not enough credits — you have ${bal(me)}, this needs ${o.cost}.`;
+const id=uid('SS-');s.by=id;S.bookings.push({id,offer:oid,slot:sid,learner:me,mentor:o.mentor,title:o.title,start:s.start,dur:o.dur,cost:o.cost,status:'Booked',rating:0});
+led(me,'Booking',-o.cost,id,o.title);S.msgs.push({id:uid('G'),b:id,from:me,to:o.mentor,ts:Date.now(),text:'Hi '+mem(o.mentor).name+'! I’ve booked “'+o.title+'” for '+fd(s.start)+'. Please confirm. 🙏',rd:0});save();return{id,o}}
+function cancel(id){const b=S.bookings.find(x=>x.id===id);if(b.learner!==S.me&&b.mentor!==S.me)return'Not allowed.';if(b.status!=='Booked')return'Only Booked sessions can be cancelled.';
+const d=b.start-Date.now();if(d<=0)return'This session has already started and can no longer be cancelled.';
+const r=(S.me===b.mentor||d>=2*H)?b.cost:Math.floor(b.cost/2);b.status='Cancelled';b.refund=r;const s=off(b.offer).slots.find(x=>x.id===b.slot);s.by=null;
+led(b.learner,'Refund',r,id,b.title+(r===b.cost?' (full)':' (50%)'));save();return r}
+function complete(id){const b=S.bookings.find(x=>x.id===id);if(b.status==='Cancelled')return'A cancelled session cannot be completed.';if(b.status==='Completed')return'Already completed.';
+if(Date.now()<b.start)return'Cannot complete before the session start time.';b.status='Completed';led(b.mentor,'Earning',b.cost,id,b.title);save();return''}
+function rate(id,n){const b=S.bookings.find(x=>x.id===id);if(b.status!=='Completed')return'Only completed sessions can be rated.';if(b.rating)return'You already rated this session.';b.rating=n;const o=off(b.offer);o.rSum+=n;o.rCnt++;save();return''}
+/* ---- UI ---- */
+let tab='market';const F={q:'',cat:'',lv:'',sort:'',d:''};
+const EM=['🦊','🦋','🐯','🦄','🐼','🦉','🐬','🦁','🐙','🦚','🐧','🌟'];
+const TABS=[['market','🛍️ Marketplace'],['mem','👥 Members'],['sess','📅 My Sessions'],['cal','📆 Calendar'],['desk','🎓 Mentor Desk']];
+function chrome(){const out=!S.me||!mem(S.me);document.querySelector('.me').style.display=out?'none':'flex';if(out){S.me=null;document.getElementById('nav').innerHTML='';return}
+document.getElementById('hb').textContent='👛 Wallet · 🪙 '+bal(S.me);document.getElementById('hb').style.outline=tab==='wallet'?'2px solid var(--pk)':'none';document.getElementById('lb').style.outline=tab==='lead'?'2px solid var(--pk)':'none';const pb=document.getElementById('pb');pb.innerHTML=`<i>${mem(S.me).em}</i>My Profile${nuAll()}`;pb.style.outline=tab==='prof'?'2px solid var(--pk)':'none';
+document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" data-t="${t[0]}">${t[1]}${t[0]==='sess'?nuAll():''}</button>`).join('')}
+function render(){document.documentElement.dataset.theme=S.theme||'dark';document.getElementById('th').textContent=S.theme==='light'?'🌙':'☀️';chrome();const v=document.getElementById('v');if(!S.me)return rLogin(v);({market:rMarket,mem:rMem,wallet:rWallet,sess:rSess,desk:rDesk,prof:rProf,cal:rCal,lead:rLead})[tab](v)}
+function rMarket(v){const cs=new Set(S.bookings.filter(b=>b.learner===S.me).map(b=>off(b.offer)&&off(b.offer).cat)),seen=new Set(S.bookings.filter(b=>b.learner===S.me&&b.status!=='Cancelled').map(b=>b.offer)),rec=S.offers.filter(o=>o.mentor!==S.me&&cs.has(o.cat)&&!seen.has(o.id)&&openSlots(o).length).slice(0,3);v.innerHTML=(rec.length?`<h3 style="margin-top:0">✨ Recommended for you</h3><div class="grid" style="margin-bottom:16px">${rec.map(o=>`<div class="card"><span class="tag">${esc(o.cat)}</span> <span class="coin">🪙 ${o.cost}</span><h3>${esc(o.title)}</h3><div class="mu">${mem(o.mentor).em} ${esc(mem(o.mentor).name)} · ⭐ ${avg(o)}</div><div class="row"><button class="btn" style="width:100%" data-b="${o.id}">View slots & book</button></div></div>`).join('')}</div>`:'')+`<div class="filters"><input type="search" id="fq" aria-label="Search by title or mentor" placeholder="🔎 Search title or mentor" value="${esc(F.q)}">
+<select id="fc" aria-label="Category"><option value="">All categories</option>${CATS.map(c=>`<option ${F.cat===c?'selected':''}>${c}</option>`).join('')}</select>
+<select id="fl" aria-label="Level"><option value="">All levels</option>${LV.map(c=>`<option ${F.lv===c?'selected':''}>${c}</option>`).join('')}</select>
+<select id="fs" aria-label="Sort"><option value="">Sort: default</option><option value="cl" ${F.sort==='cl'?'selected':''}>Credits: low → high</option><option value="ch" ${F.sort==='ch'?'selected':''}>Credits: high → low</option><option value="r" ${F.sort==='r'?'selected':''}>Top rated</option></select><input type="date" id="fdt" aria-label="Show offers available on this date" title="Available on date" min="${dk(Date.now())}" max="${dk(Date.now()+7*24*H)}" value="${F.d}"></div><div class="grid" id="g"></div>`;
+const f=()=>{F.q=fq.value;F.cat=fc.value;F.lv=fl.value;F.sort=fs.value;F.d=fdt.value;grid()};['fq','fc','fl','fs','fdt'].forEach(i=>document.getElementById(i).oninput=f);grid()}
+function grid(){let L=S.offers.filter(o=>o.mentor!==S.me&&(!F.cat||o.cat===F.cat)&&(!F.lv||o.level===F.lv)&&(!F.d||openSlots(o).some(s=>dk(s.start)===F.d))&&(o.title+' '+mem(o.mentor).name).toLowerCase().includes(F.q.trim().toLowerCase()));
+const r=o=>o.rCnt?o.rSum/o.rCnt:0;if(F.sort==='cl')L.sort((a,b)=>a.cost-b.cost);if(F.sort==='ch')L.sort((a,b)=>b.cost-a.cost);if(F.sort==='r')L.sort((a,b)=>r(b)-r(a));
+document.getElementById('g').innerHTML=L.length?L.map(o=>{const n=openSlots(o).length,m=mem(o.mentor),mine=o.mentor===S.me;
+return`<div class="card"><div class="row" style="margin:0"><span class="tag">${esc(o.cat)}</span><span class="coin">🪙 ${o.cost}</span></div><h3>${esc(o.title)}</h3>
+<div class="mu"><button class="chip" style="cursor:pointer;border:0;color:var(--tx);margin:0" data-vm="${m.id}" title="View profile">${m.em} ${esc(m.name)}</button> · ${o.level} · ${o.dur} min</div><div class="row"><span>⭐ ${avg(o)} <span class="mu">(${o.rCnt})</span></span>${n?`<span class="pill open">${n} open slot${n>1?'s':''}</span>`:'<span class="pill full">Fully Booked</span>'}</div>
+<div class="row"><button class="btn" style="width:100%" data-b="${o.id}" ${n?'':'disabled'}>${mine?'Your offer':n?'View slots & book':'Fully Booked'}</button></div></div>`}).join(''):'<div class="empty card">😕 No offers match your search. Try clearing filters.</div>'}
+function slotsModal(oid,day){const o=off(oid),m=mem(o.mentor);const own=o.mentor===S.me;const days=[...Array(8)].map((_,i)=>dk(Date.now()+i*24*H));const fo=o.slots.filter(s=>!s.by&&s.start>Date.now()).sort((a,b)=>a.start-b.start)[0];if(!day)day=fo?dk(fo.start):days[0];const todays=o.slots.filter(s=>dk(s.start)===day).sort((a,b)=>a.start-b.start);
+mod(`<h3 style="margin:0">${esc(o.title)}</h3><p class="mu">${m.em} ${esc(m.name)} · ${o.dur} min · <b>🪙 ${o.cost}</b></p>${(()=>{const f=S.avail.filter(a=>a.m===o.mentor&&a.st==='free'&&a.e>Date.now()).sort((a,b)=>a.s-b.s).slice(0,3);return f.length?`<p class="mu">🟢 Mentor free: ${f.map(a=>fd(a.s)+'–'+tm(a.e)).join(' · ')}</p>`:''})()}${own?'<p class="mu">This is your own offer — switch member to book it.</p>':''}
+<label for="pd">📆 Pick your date</label><input type="date" id="pd" data-o="${o.id}" min="${days[0]}" max="${days[7]}" value="${day}" style="width:100%"><div style="margin:8px 0">${days.map(d=>{const c=o.slots.filter(s=>!s.by&&s.start>Date.now()&&dk(s.start)===d).length;return`<button class="chip" style="cursor:pointer;border:1px solid ${d===day?'var(--pk)':'transparent'};color:var(--tx)" data-day="${o.id}|${d}">${dl(d)}${c?` · ${c}`:''}</button>`}).join('')}</div><label>🕒 Pick your time on ${dl(day)}</label>${todays.length?todays.map(s=>{const t=s.by?'Taken':s.start<=Date.now()?'Past':busy(S.me,s.start,s.start+o.dur*M)?'You’re busy':'';return`<div class="row"><span>${tm(s.start)} – ${tm(s.start+o.dur*M)}</span>${t?`<span class="pill full">${t}</span>`:`<button class="btn" data-s="${o.id}|${s.id}">Book this time</button>`}</div>`}).join(''):'<p class="mu">No slots on this day. Try another date, or ask the mentor to add one.</p>'}
+<div class="row"><button class="btn ghost" data-x>Close</button></div>`)}
+function mod(h){document.getElementById('mod').innerHTML=`<div class="modal" data-x2><div class="card">${h}</div></div>`}
+const unmod=()=>document.getElementById('mod').innerHTML='';
+function rWallet(v){const me=S.me,L=S.ledger.filter(l=>l.m===me).sort((a,b)=>b.ts-a.ts),sum=L.reduce((a,l)=>a+l.amt,0);
+v.innerHTML=`<div class="card"><div class="mu">${mem(me).em} ${esc(mem(me).name)}’s wallet</div><div class="bal"><i>⏳</i>${bal(me)} <span class="mu" style="font-size:1rem">credits</span></div>
+<p class="mu">Reconciled: 10 welcome + (${sum>=0?'+':''}${sum}) ledger = <b style="color:var(--ok)">${10+sum}</b> ✔</p><button class="btn ghost" id="csv">📋 Export ledger (CSV)</button></div><br>
+<div class="card scroll"><table><tr><th>Date</th><th>Type</th><th>Amount</th><th>Session</th></tr>
+${L.map(l=>`<tr><td>${fd(l.ts)}</td><td>${l.type}</td><td class="${l.amt>=0?'plus':'minus'}">${l.amt>0?'+':''}${l.amt}</td><td>${esc(l.note)} <span class="mu">${l.b}</span></td></tr>`).join('')}
+<tr><td>—</td><td>🎁 Welcome gift</td><td class="plus">+10</td><td>Starting credits</td></tr></table></div>`}
+function rSess(v){const B=S.bookings.filter(b=>b.learner===S.me&&b.status!=='Cancelled').sort((a,b)=>a.start-b.start);const T=S.bookings.filter(b=>b.mentor===S.me&&b.status!=='Cancelled').sort((a,b)=>a.start-b.start);const nH=S.notes.filter(x=>x.to===S.me).map(x=>`<div class="card" style="border-color:var(--go);margin-bottom:10px"><div class="row" style="margin:0"><span>🔔 ${esc(x.text)}</span><button class="btn ghost" data-nd="${x.id}" aria-label="Dismiss">✕</button></div></div>`).join('');const tH=T.length?`<h3>🎓 Teaching — booked on my skills</h3><div class="grid">${T.map(b=>`<div class="card"><div class="row" style="margin:0"><b>${esc(b.id)}</b><span class="pill ${b.status}">${b.status}</span></div><h3>${esc(b.title)}</h3><div class="mu">${mem(b.learner).em} ${esc(mem(b.learner).name)}<br>🕒 ${fd(b.start)} · ${b.dur} min<br>🪙 ${b.cost} credits</div><div class="row" style="flex-direction:column;align-items:stretch">${b.status==='Booked'?(b.acc?`<button class="btn" disabled>✅ Accepted</button>`:`<button class="btn" data-ac="${b.id}">✅ Accept</button>`):''}<div class="row" style="margin:0"><button class="btn ghost" style="flex:1" data-ch="${b.id}">💬 Chat${nu(b.id)}</button>${b.status==='Booked'?`<button class="btn ghost" style="flex:1" data-c="${b.id}">Cancel</button>`:''}</div>${b.status==='Booked'&&Date.now()>=b.start?`<button class="btn" data-k="${b.id}">✔ Mark completed</button>`:''}</div></div>`).join('')}</div>`:'';
+v.innerHTML=nH+(B.length?`<h3 style="margin-top:0">📚 Learning — sessions I booked</h3><div class="grid">${B.map(b=>`<div class="card"><div class="row" style="margin:0"><b>${esc(b.id)}</b><span class="pill ${b.status}">${b.status}</span></div><h3>${esc(b.title)}</h3>
+<div class="mu">${mem(b.mentor).em} ${esc(mem(b.mentor).name)}<br>🕒 ${fd(b.start)} · ${b.dur} min<br>🪙 ${b.cost} credits${b.status==='Cancelled'?` · refunded ${b.refund}`:''}${b.status==='Booked'?`<br>${b.acc?'✅ Accepted by '+esc(mem(b.mentor).name):'⏳ Waiting for mentor to accept'}`:''}</div>
+<div class="row"><button class="btn ghost" data-ch="${b.id}">💬 Chat${nu(b.id)}</button>${b.status==='Booked'?`<button class="btn ghost" data-c="${b.id}">Cancel session</button>`:''}</div>
+${b.status==='Completed'?`<div class="row">${b.rating?`<span>Your rating: ${'★'.repeat(b.rating)}</span>`:`<span class="stars">${[1,2,3,4,5].map(n=>`<button aria-label="${n} stars" data-r="${b.id}|${n}">☆</button>`).join('')}</span>`}</div>`:''}</div>`).join('')}</div>`
+:T.length?'':'<div class="empty card">📭 No sessions yet. Head to the Marketplace and book your first skill!</div>')+tH}
+let draft=[];
+function rDesk(v){const me=S.me,mine=S.offers.filter(o=>o.mentor===me),B=S.bookings.filter(b=>b.mentor===me).sort((a,b)=>a.start-b.start);
+v.innerHTML=`<div class="two"><div class="card"><h3 style="margin-top:0">✨ Create an offer</h3>
+<label for="nt">Title</label><input type="text" id="nt" style="width:100%" maxlength="60">
+<label for="nc">Category</label><select id="nc" style="width:100%">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
+<label for="nl">Level</label><select id="nl" style="width:100%">${LV.map(c=>`<option>${c}</option>`).join('')}</select>
+<label for="nd">Duration</label><select id="nd" style="width:100%"><option>30</option><option>60</option></select>
+<label for="ncost">Credit cost (1–5)</label><input type="number" id="ncost" min="1" max="5" value="2" style="width:100%">
+<label for="ns">Slot date & time (within next 7 days)</label><div class="row" style="margin:0"><input type="date" id="ns" min="${dk(Date.now())}" max="${dk(Date.now()+7*24*H)}" style="flex:1"><input type="time" id="nst" aria-label="Slot time" style="flex:1"><button class="btn ghost" id="addslot">Add</button></div>
+<div id="chips">${draft.map((t,i)=>`<span class="chip">${fd(t)} <button data-d="${i}" style="background:none;border:0;cursor:pointer" aria-label="remove">✕</button></span>`).join('')}</div>
+<div class="row"><button class="btn" id="mk" style="width:100%">Publish offer</button></div></div>
+<div><div class="card"><h3 style="margin-top:0">📥 Bookings on my offers</h3>${B.length?B.map(b=>`<div class="row"><div><b>${esc(b.title)}</b><div class="mu">${mem(b.learner).em} ${esc(mem(b.learner).name)} · ${fd(b.start)} · 🪙 ${b.cost}</div></div>
+<span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost" data-ch="${b.id}" aria-label="Chat">💬${nu(b.id)}</button>${b.status==='Booked'?`<button class="btn" data-k="${b.id}">Complete</button>`:`<span class="pill ${b.status}">${b.status}</span>`}</span></div>`).join(''):'<div class="empty">No bookings yet.</div>'}</div><br>
+<div class="card"><h3 style="margin-top:0">🎒 My offers</h3>${mine.length?mine.map(o=>`<div class="row"><span>${esc(o.title)}<br><span class="mu">${openSlots(o).length} open · ⭐ ${avg(o)}</span></span><button class="btn ghost" data-as="${o.id}">➕ Slot</button></div><div>${o.slots.filter(s=>!s.by&&s.start>Date.now()).map(s=>`<span class="chip">${fd(s.start)} <button data-rs="${o.id}|${s.id}" style="background:none;border:0;cursor:pointer;color:var(--tx)" aria-label="Remove slot">✕</button></span>`).join('')}</div>`).join(''):'<div class="empty">You haven’t listed any skills yet.</div>'}</div></div></div>`}
+function rProf(v){const me=S.me,m=mem(me),A=S.avail.filter(a=>a.m===me&&a.e>Date.now()).sort((a,b)=>a.s-b.s);
+const tg=S.bookings.filter(b=>b.mentor===me&&b.status==='Completed').length,lr=S.bookings.filter(b=>b.learner===me&&b.status==='Completed').length,mo=S.offers.filter(o=>o.mentor===me),rs=mo.reduce((a,o)=>a+o.rSum,0),rc=mo.reduce((a,o)=>a+o.rCnt,0);
+v.innerHTML=`<div class="two"><div class="card" style="text-align:center"><div style="font-size:4rem">${m.em}</div><h2 style="margin:4px 0 8px">${esc(m.name)}</h2><span class="coin">🪙 ${bal(me)}</span>
+<div class="row" style="justify-content:space-around;margin-top:18px"><div><b>${tg}</b><div class="mu">Taught</div></div><div><b>${lr}</b><div class="mu">Learned</div></div><div><b>${rc?(rs/rc).toFixed(1):'—'}</b><div class="mu">Rating</div></div></div>
+${(()=>{const bd=[];if(S.bookings.some(b=>b.learner===me))bd.push('🎟️ First Booking');if(tg>=1)bd.push('🎓 First Session Taught');if(tg>=5)bd.push('🏅 Pro Mentor');if(rc>=3&&rs/rc>=4.5)bd.push('⭐ Top Rated');return bd.length?`<div style="margin-top:10px">${bd.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`:'<p class="mu">Book or teach a session to earn badges 🏅</p>'})()}<p class="mu">Your own offers stay hidden in the Marketplace — you only see other people’s skills. Busy times block bookings for you.</p></div>
+<div class="card"><h3 style="margin-top:0">🗓️ My availability</h3><label for="pst">Status</label><select id="pst" style="width:100%"><option value="free">🟢 Free</option><option value="busy">🔴 Busy</option></select>
+<label for="pd1">Date</label><input type="date" id="pd1" min="${dk(Date.now())}" max="${dk(Date.now()+7*24*H)}" style="width:100%">
+<div class="row" style="margin:0;align-items:flex-end"><div style="flex:1"><label for="pf">From</label><input type="time" id="pf" style="width:100%"></div><div style="flex:1"><label for="pt">To</label><input type="time" id="pt" style="width:100%"></div></div>
+<div class="row"><button class="btn" id="addav" style="width:100%">Save availability</button></div>
+${A.length?A.map(a=>`<div class="row"><span>${a.st==='free'?'🟢 Free':'🔴 Busy'} · ${fd(a.s)} – ${tm(a.e)}</span><button class="btn ghost" data-dv="${a.id}" aria-label="Remove">✕</button></div>`).join(''):'<p class="mu">Nothing set yet. Add when you are free or busy.</p>'}</div></div><br><div class="card"><h3 style="margin-top:0">📥 Slots booked on my skills</h3>${(()=>{const L=S.bookings.filter(b=>b.mentor===me&&b.status!=='Cancelled').sort((a,b)=>a.start-b.start);return L.length?L.map(b=>`<div class="row"><div><b>${esc(b.title)}</b><div class="mu">${mem(b.learner).em} ${esc(mem(b.learner).name)} · ${fd(b.start)} · <span class="pill ${b.status}">${b.status}</span></div></div><button class="btn ghost" data-ch="${b.id}">💬 Chat${nu(b.id)}</button></div>`).join(''):'<p class="mu">No one has booked your slots yet.</p>'})()}</div><br><div class="card"><h3 style="margin-top:0">✏️ Edit my profile</h3><label for="pe1">Display name</label><input type="text" id="pe1" maxlength="24" value="${esc(m.name)}" style="width:100%"><label for="pe2">Avatar</label><select id="pe2" style="width:100%">${EM.map(e=>`<option ${e===m.em?'selected':''}>${e}</option>`).join('')}</select><label for="pe3">About me</label><textarea id="pe3" maxlength="140" rows="2" style="width:100%;background:rgba(255,255,255,.09);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;color:var(--tx);font:inherit">${esc(m.bio||'')}</textarea><div class="row"><button class="btn" id="svp" style="width:100%">Save profile</button></div></div><br><button class="btn ghost" id="reset" style="width:100%;margin-bottom:8px">🔄 Reset demo</button><button class="btn ghost" id="lo" style="width:100%">🚪 Log out</button>`}
+const QR={m:['✅ Confirmed! Ready at the scheduled time.','⏰ Ready at {t} — see you then!','😅 Sorry, I added this slot but I’m busy now. Can we reschedule?','🙌 Thanks for booking — looking forward to it!','📚 Please keep your questions ready.','🔔 Please join 5 minutes early.','🕒 Running 10 minutes late, sorry!'],l:['🙏 Thank you! See you then.','🔄 Can we shift to another time?','👍 I’ll be there on time.','❓ What should I prepare?','😬 Sorry, I might have to cancel.']};
+function chatModal(id){const b=S.bookings.find(x=>x.id===id);if(!b||(b.learner!==S.me&&b.mentor!==S.me))return;
+S.msgs.forEach(m=>{if(m.b===id&&m.to===S.me)m.rd=1});save();
+const T=S.msgs.filter(m=>m.b===id).sort((a,b)=>a.ts-b.ts),ment=b.mentor===S.me,other=mem(ment?b.learner:b.mentor),q=QR[ment?'m':'l'];
+mod(`<h3 style="margin:0">💬 ${other.em} ${esc(other.name)}</h3><p class="mu">${esc(b.title)} · ${fd(b.start)} · ${b.id}</p><div id="thr" style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow:auto;margin:8px 0">${T.length?T.map(m=>`<div style="align-self:${m.from===S.me?'flex-end':'flex-start'};max-width:85%;background:${m.from===S.me?'#7c3aed':'#e4dcfb'};color:${m.from===S.me?'#fff':'#000'};padding:8px 12px;border-radius:14px"><div>${esc(m.text)}</div><div style="font-size:.65rem;opacity:.75">${tm(m.ts)}</div></div>`).join(''):'<p class="mu">No messages yet.</p>'}</div><label>Quick replies</label><div>${q.map((x,i)=>`<button class="chip" style="cursor:pointer;border:0" data-qr="${id}|${i}">${esc(x.replace('{t}',tm(b.start)))}</button>`).join('')}</div><label for="cm">Or type your own message</label><input type="text" id="cm" maxlength="200" placeholder="Type a message…" style="width:100%;color:#000;background:#fff"><div class="row"><button class="btn" data-sm="${id}">Send</button><button class="btn ghost" data-x>Close</button></div>`);
+const th=document.getElementById('thr');if(th)th.scrollTop=th.scrollHeight}
+const CR={m:['😅 I’m busy at this time','🚨 Something urgent came up','🤒 I’m not feeling well','💻 Technical problem on my side','⚠️ Slot was added by mistake'],l:['🔄 My plans have changed','😅 I’m busy at that time','🙈 I booked by mistake','🔎 I found a better slot','🤒 I’m not feeling well']};
+function cancelModal(id){const b=S.bookings.find(x=>x.id===id);if(!b||b.status!=='Booked')return toast('Only Booked sessions can be cancelled.');const ment=b.mentor===S.me,rf=(ment||b.start-Date.now()>=2*H)?b.cost:Math.floor(b.cost/2);
+mod(`<h3 style="margin:0">Cancel this session?</h3><p class="mu">${esc(b.title)} · ${fd(b.start)}<br>${ment?'The learner gets a full refund of':'You will get back'} <b>🪙 ${rf}</b> of ${b.cost}.</p><label>Choose a reason</label><div>${CR[ment?'m':'l'].map((x,i)=>`<button class="chip" style="cursor:pointer;border:0" data-cr="${i}|${ment?'m':'l'}">${esc(x)}</button>`).join('')}</div><label for="crt">Or write your own reason</label><input type="text" id="crt" maxlength="120" style="width:100%;color:#000;background:#fff"><div class="row"><button class="btn" data-cc="${id}">Confirm cancel</button><button class="btn ghost" data-x>Keep session</button></div>`)}
+function doCancel(id){const b=S.bookings.find(x=>x.id===id),reason=document.getElementById('crt').value.trim();if(!reason)return toast('Please choose or write a reason first.');
+const to=b.mentor===S.me?b.learner:b.mentor,who=mem(S.me).name,title=b.title,t0=b.start,r=cancel(id);if(typeof r==='string')return toast(r);
+S.notes.push({id:uid('N'),to,ts:Date.now(),text:who+' cancelled “'+title+'” ('+fd(t0)+'). Reason: '+reason});save();unmod();toast('Session cancelled. Refund: '+r+' credit'+(r===1?'':'s')+'.',1);render()}
+function accept(id){const b=S.bookings.find(x=>x.id===id);if(!b||b.mentor!==S.me)return;if(b.status!=='Booked')return toast('Only Booked sessions can be accepted.');b.acc=1;
+S.msgs.push({id:uid('G'),b:id,from:S.me,to:b.learner,ts:Date.now(),text:'✅ Accepted! Ready at '+tm(b.start)+' — see you then.',rd:0});
+S.notes.push({id:uid('N'),to:b.learner,ts:Date.now(),text:mem(S.me).name+' accepted your booking “'+b.title+'” ('+fd(b.start)+') ✅'});save();toast('Booking accepted!',1);render()}
+function sendMsg(id,text){const b=S.bookings.find(x=>x.id===id);text=(text||'').trim();if(!b||(b.learner!==S.me&&b.mentor!==S.me))return;if(!text)return toast('Type a message first.');
+S.msgs.push({id:uid('G'),b:id,from:S.me,to:b.learner===S.me?b.mentor:b.learner,ts:Date.now(),text:text.slice(0,200),rd:0});save();chatModal(id);render()}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cm'){const x=document.querySelector('[data-sm]');if(x)x.click()}});
+let lm='in';
+function rLogin(v){v.innerHTML=`<div class="card" style="max-width:420px;margin:10px auto"><div class="row" style="margin:0 0 8px"><button class="btn ${lm==='in'?'':'ghost'}" style="flex:1" data-lm="in">Log in</button><button class="btn ${lm==='up'?'':'ghost'}" style="flex:1" data-lm="up">Sign up</button></div>`+(lm==='in'?`<h2 style="margin:8px 0">👋 Welcome back</h2><label for="lu">Your ID</label><input type="text" id="lu" autocomplete="username" style="width:100%"><label for="lp">Password</label><input type="password" id="lp" autocomplete="current-password" style="width:100%"><div class="row"><button class="btn" id="dologin" style="width:100%">Log in</button></div><p class="mu">Demo IDs: aarav · meera · kabir · zoya · ishaan · naina<br>Password for all: swap123</p>`:`<h2 style="margin:8px 0">🎁 Join and get 10 free credits</h2><label for="su1">Your name</label><input type="text" id="su1" maxlength="24" style="width:100%"><label for="su2">Choose an ID</label><input type="text" id="su2" maxlength="20" autocomplete="username" style="width:100%"><label for="su3">Password</label><input type="password" id="su3" autocomplete="new-password" style="width:100%"><label for="su4">Avatar</label><select id="su4" style="width:100%">${EM.map(e=>`<option>${e}</option>`).join('')}</select><div class="row"><button class="btn" id="dosignup" style="width:100%">Create account</button></div>`)+`</div>`}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lp'||e.target.id==='su3'))document.getElementById(e.target.id==='lp'?'dologin':'dosignup').click()});
+let vm='';
+function rLead(v){const R=S.members.map(m=>{const mo=S.offers.filter(o=>o.mentor===m.id),rs=mo.reduce((a,o)=>a+o.rSum,0),rc=mo.reduce((a,o)=>a+o.rCnt,0);return{m,t:S.bookings.filter(b=>b.mentor===m.id&&b.status==='Completed').length,r:rc?rs/rc:0,e:S.ledger.filter(l=>l.m===m.id&&l.type==='Earning').reduce((a,l)=>a+l.amt,0)}}).sort((a,b)=>b.t-a.t||b.r-a.r);
+v.innerHTML=`<h2 style="margin-top:0">🏆 Top Mentors</h2><p class="mu">Ranked by completed sessions, then rating. Teach and complete sessions to climb!</p>`+R.map((x,i)=>`<div class="card" style="margin-bottom:10px;${x.m.id===S.me?'border-color:var(--go)':''}"><div class="row" style="margin:0"><span style="font-size:1.2rem">${['🥇','🥈','🥉'][i]||'#'+(i+1)} ${x.m.em} <b>${esc(x.m.name)}</b>${x.m.id===S.me?' (you)':''}</span><span class="mu">${x.t} taught · ⭐ ${x.r?x.r.toFixed(1):'New'} · 🪙 ${x.e} earned</span></div></div>`).join('')}
+function rCal(v){const me=S.me,days=[...Array(7)].map((_,i)=>dk(Date.now()+i*24*H));
+v.innerHTML=`<h2 style="margin-top:0">📆 My Week</h2><p class="mu">📚 learning · 🎓 teaching · 🟢 free · 🔴 busy</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">`+days.map(d=>{const L=S.bookings.filter(b=>b.status!=='Cancelled'&&(b.learner===me||b.mentor===me)&&dk(b.start)===d).sort((a,b)=>a.start-b.start),A=S.avail.filter(a=>a.m===me&&dk(a.s)===d).sort((a,b)=>a.s-b.s);
+return`<div class="card"><b>${dl(d)}</b>${L.map(b=>`<div class="mu" style="margin-top:8px">${b.learner===me?'📚':'🎓'} <b style="color:var(--tx)">${tm(b.start)}</b><br>${esc(b.title)}</div>`).join('')}${A.map(a=>`<div class="mu" style="margin-top:6px">${a.st==='free'?'🟢':'🔴'} ${tm(a.s)}–${tm(a.e)}</div>`).join('')}${L.length||A.length?'':'<div class="mu" style="margin-top:8px">Nothing planned</div>'}</div>`}).join('')+`</div>`}
+function rMem(v){const O=S.members.filter(x=>x.id!==S.me);if(!O.some(x=>x.id===vm))vm=O[0].id;const m=mem(vm);
+const mo=S.offers.filter(o=>o.mentor===vm),rs=mo.reduce((a,o)=>a+o.rSum,0),rc=mo.reduce((a,o)=>a+o.rCnt,0),tg=S.bookings.filter(b=>b.mentor===vm&&b.status==='Completed').length,A=S.avail.filter(a=>a.m===vm&&a.e>Date.now()).sort((a,b)=>a.s-b.s);
+v.innerHTML=`<label for="vmsel">👥 Select a member to view their profile</label><select id="vmsel" style="width:100%;max-width:340px;margin-bottom:14px">${O.map(x=>`<option value="${x.id}" ${x.id===vm?'selected':''}>${x.em} ${esc(x.name)}</option>`).join('')}</select>
+<div class="two"><div class="card" style="text-align:center"><div style="font-size:4rem">${m.em}</div><h2 style="margin:4px 0">${esc(m.name)}</h2>${m.bio?`<p class="mu">${esc(m.bio)}</p>`:''}<div class="row" style="justify-content:space-around;margin-top:14px"><div><b>${mo.length}</b><div class="mu">Skills</div></div><div><b>${tg}</b><div class="mu">Taught</div></div><div><b>${rc?(rs/rc).toFixed(1):'—'}</b><div class="mu">Rating</div></div></div></div>
+<div class="card"><h3 style="margin-top:0">🗓️ ${esc(m.name)}’s availability</h3>${A.length?A.map(a=>`<div class="row"><span>${a.st==='free'?'🟢 Free':'🔴 Busy'}</span><span>${fd(a.s)} – ${tm(a.e)}</span></div>`).join(''):'<p class="mu">No availability set yet.</p>'}</div></div>
+<h3>🎓 Skills ${esc(m.name)} teaches</h3><div class="grid">${mo.length?mo.map(o=>{const n=openSlots(o).length;return`<div class="card"><div class="row" style="margin:0"><span class="tag">${esc(o.cat)}</span><span class="coin">🪙 ${o.cost}</span></div><h3>${esc(o.title)}</h3><div class="mu">${o.level} · ${o.dur} min · ⭐ ${avg(o)}</div><div class="row">${n?`<span class="pill open">${n} open slot${n>1?'s':''}</span>`:'<span class="pill full">Fully Booked</span>'}</div><div class="row"><button class="btn" style="width:100%" data-b="${o.id}" ${n?'':'disabled'}>${n?'View slots & book':'Fully Booked'}</button></div></div>`}).join(''):'<div class="empty card">This member hasn’t listed any skills yet.</div>'}</div>`}
+function create(){const t=nt.value.trim(),c=+ncost.value;
+if(t.length<3)return'Please enter a title (at least 3 characters).';if(!Number.isInteger(c)||c<1||c>5)return'Credit cost must be a whole number from 1 to 5.';
+if(!draft.length)return'Add at least one time slot.';
+S.offers.push({id:uid('o'),title:t,mentor:S.me,cat:nc.value,level:nl.value,dur:+nd.value,cost:c,rSum:0,rCnt:0,slots:draft.map(x=>({id:uid('s'),start:x,by:null}))});draft=[];save();return''}
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-x2]');if(!t)return;const D=t.dataset;
+if(D.t){tab=D.t;render();return}
+if(D.vm){vm=D.vm;tab='mem';render();return}
+if(D.b){slotsModal(D.b);return}
+if(D.x!==undefined||(D.x2!==undefined&&e.target===t)){unmod();return}
+if(D.day){const[o,d]=D.day.split('|');slotsModal(o,d);return}
+if(D.s){const[o,s]=D.s.split('|'),r=book(o,s);if(typeof r==='string')return toast(r);
+mod(`<div style="text-align:center"><div style="font-size:3rem">🎉</div><h3>Booking confirmed!</h3><p class="mu">Booking ID</p><div class="coin">${r.id}</div><p>${esc(r.o.title)}<br><span class="mu">🪙 ${r.o.cost} credits deducted · balance ${bal(S.me)}</span></p><button class="btn" data-x>Done</button></div>`);toast('Slot booked!',1);render();return}
+if(D.c){cancelModal(D.c);return}
+if(t.id==='th'){S.theme=S.theme==='light'?'dark':'light';save();render();return}
+if(t.id==='csv'){const rows=[['Date','Type','Amount','Session','Booking ID'],['','Welcome gift',10,'Starting credits','']].concat(S.ledger.filter(l=>l.m===S.me).sort((a,b)=>a.ts-b.ts).map(l=>[new Date(l.ts).toISOString(),l.type,l.amt,l.note,l.b])),csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');mod(`<h3 style="margin:0">Ledger CSV</h3><p class="mu">Copy this and paste into Excel or Google Sheets.</p><textarea id="csvt" readonly rows="8" style="width:100%;color:#000;background:#fff;border-radius:10px;padding:8px;font-size:.75rem">${esc(csv)}</textarea><div class="row"><button class="btn" id="csvc">Copy</button><button class="btn ghost" data-x>Close</button></div>`);return}
+if(t.id==='csvc'){const x=document.getElementById('csvt');x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(ok?'CSV copied!':'Select the text and copy it manually.',ok);return}
+if(D.ac){accept(D.ac);return}
+if(D.cr){const[i,k]=D.cr.split('|');document.getElementById('crt').value=CR[k][+i].replace(/^\S+\s/,'');return}
+if(D.cc){doCancel(D.cc);return}
+if(D.nd){S.notes=S.notes.filter(x=>x.id!==D.nd);save();render();return}
+if(D.r){const[b,n]=D.r.split('|'),r=rate(b,+n);r?toast(r):toast('Thanks for rating!',1);render();return}
+if(D.k){const r=complete(D.k);r?toast(r):toast('Session completed — credits sent to your wallet!',1);render();return}
+if(t.id==='lo'){S.me=null;tab='market';save();render();return}
+if(D.lm){lm=D.lm;render();return}
+if(t.id==='dologin'){const u=lu.value.trim().toLowerCase(),m=S.members.find(x=>x.u===u&&x.pw===lp.value);if(!m)return toast('Wrong ID or password. Please try again.');S.me=m.id;tab='market';save();toast('Welcome, '+m.name+'!'+(()=>{const un=S.msgs.filter(x=>x.to===m.id&&!x.rd).length;return un?' You have '+un+' new message'+(un>1?'s':'')+' 💬':''})(),1);render();return}
+if(t.id==='dosignup'){const n=su1.value.trim(),u=su2.value.trim().toLowerCase(),p=su3.value;if(n.length<2)return toast('Enter your name (at least 2 characters).');if(!/^[a-z0-9_]{3,20}$/.test(u))return toast('ID must be 3 to 20 letters, numbers or underscore.');if(S.members.some(x=>x.u===u))return toast('This ID is already taken. Try another.');if(p.length<4)return toast('Password needs at least 4 characters.');const m={id:uid('m'),name:n,em:su4.value,u,pw:p,bio:''};S.members.push(m);S.me=m.id;tab='market';save();toast('Account created — you got 10 free credits!',1);render();return}
+if(t.id==='svp'){const n=pe1.value.trim();if(n.length<2)return toast('Name must be at least 2 characters.');const m=mem(S.me);m.name=n;m.em=pe2.value;m.bio=pe3.value.trim();save();toast('Profile updated!',1);render();return}
+if(D.rs){const[a,b]=D.rs.split('|'),o=off(a);o.slots=o.slots.filter(s=>s.id!==b||s.by);save();toast('Slot removed.',1);render();return}
+if(D.ch){chatModal(D.ch);render();return}
+if(D.qr){const[i1,i2]=D.qr.split('|'),bk=S.bookings.find(x=>x.id===i1);sendMsg(i1,QR[bk.mentor===S.me?'m':'l'][+i2].replace('{t}',tm(bk.start)));return}
+if(D.sm){sendMsg(D.sm,document.getElementById('cm').value);return}
+if(D.dv){S.avail=S.avail.filter(a=>a.id!==D.dv);save();toast('Removed.',1);render();return}
+if(t.id==='addav'){const st=pst.value,s=new Date(pd1.value+'T'+pf.value).getTime(),e=new Date(pd1.value+'T'+pt.value).getTime();
+if(!pd1.value||!pf.value||!pt.value||isNaN(s)||isNaN(e))return toast('Pick a date, start time and end time.');
+if(e<=s)return toast('End time must be after start time.');if(e<=Date.now())return toast('That time is already over.');if(s>Date.now()+7*24*H)return toast('Choose a time within the next 7 days.');
+if(S.avail.some(a=>a.m===S.me&&a.s<e&&s<a.e))return toast('This overlaps a window you already set. Remove it first.');
+if(st==='busy'&&S.bookings.some(b=>b.status==='Booked'&&(b.learner===S.me||b.mentor===S.me)&&b.start<e&&s<b.start+b.dur*M))return toast('You already have a booked session in that time, so you cannot mark it Busy.');
+S.avail.push({id:uid('A'),m:S.me,s,e,st});save();toast('Availability saved!',1);render();return}
+if(D.as){mod(`<h3 style="margin:0">Add a slot</h3><p class="mu">${esc(off(D.as).title)}</p><label for="as1">Date</label><input type="date" id="as1" min="${dk(Date.now())}" max="${dk(Date.now()+7*24*H)}" style="width:100%"><label for="as2">Time</label><input type="time" id="as2" style="width:100%"><div class="row"><button class="btn" data-ok="${D.as}">Add slot</button><button class="btn ghost" data-x>Cancel</button></div>`);return}
+if(D.ok){const x=new Date(as1.value+'T'+as2.value).getTime(),o=off(D.ok);if(!as1.value||!as2.value||isNaN(x))return toast('Pick a valid date and time.');if(x<=Date.now())return toast('Slot must be in the future.');if(x>Date.now()+7*24*H)return toast('Slots must be within the next 7 days.');if(busy(S.me,x,x+o.dur*M))return toast('You marked yourself Busy at that time in your profile.');if(o.slots.some(s=>s.start===x))return toast('That slot already exists.');o.slots.push({id:uid('s'),start:x,by:null});save();unmod();toast('New slot added!',1);render();return}
+if(D.d){draft.splice(+D.d,1);render();return}
+if(t.id==='addslot'){const x=new Date(ns.value+'T'+nst.value).getTime();if(!ns.value||!nst.value||isNaN(x))return toast('Pick a valid date and time.');if(x<=Date.now())return toast('Slot must be in the future.');
+if(x>Date.now()+7*24*H)return toast('Slots must be within the next 7 days.');if(busy(S.me,x,x+(+nd.value)*M))return toast('You marked yourself Busy at that time in your profile.');if(draft.includes(x))return toast('That slot is already added.');draft.push(x);draft.sort();render();return}
+if(t.id==='mk'){const r=create();r?toast(r):toast('Offer published to the marketplace!',1);render();return}
+if(t.id==='reset'){if(!D.sure){t.dataset.sure=1;t.textContent='Tap again to confirm';setTimeout(()=>{t.dataset.sure='';t.textContent='Reset demo'},3000);return}
+const th=S.theme;S=seed();S.msgs=[];S.notes=[];S.theme=th;draft=[];save();toast('Demo data restored. Please log in again.',1);render()}});
+
+
+document.addEventListener('change',e=>{if(e.target.id==='vmsel'){vm=e.target.value;render();return}if(e.target.id==='pd'&&e.target.value)slotsModal(e.target.dataset.o,e.target.value)});
+render();
+</script></body></html>
